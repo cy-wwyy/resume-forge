@@ -13,9 +13,11 @@
   --c-danger: #e5484d;
   --radius: 10px;
   --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei',
-    sans-serif;
+  /* 自带 Noto Sans SC 可变字体：保证有真正的 400/700 字重，
+     避免合成加粗在 PDF 里变成 Type3 字体（WPS 会提示乱码、复制断行） */
+  --font-ui: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    'WenQuanYi Micro Hei', sans-serif;
   --font-serif: 'Songti SC', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC',
     'Times New Roman', serif;
 }
