@@ -161,7 +161,29 @@ await page.waitForFunction(
 );
 results.fieldToggle = true;
 
-// 11. 重置为空简历，刷新后仍是空白
+// 11. 富文本加粗：预览里必须是真加粗（>=700）
+await page.locator('.rail-item', { hasText: '工作经历' }).click();
+await page.waitForSelector('.rt-editor');
+await page.locator('.rt-editor').first().click();
+await page.evaluate(() => {
+  const el = document.querySelector('.rt-editor');
+  const first = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+  const range = document.createRange();
+  range.setStart(first, 0);
+  range.setEnd(first, 4);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+});
+await page.locator('.rt-tool[title="加粗"]').first().click();
+await page.waitForTimeout(500);
+results.boldWeight = await page.evaluate(() => {
+  const desc = [...document.querySelectorAll('.preview .rs-desc')].find((d) => d.querySelector('b,strong'));
+  const bold = desc?.querySelector('b,strong');
+  return bold ? getComputedStyle(bold).fontWeight : null;
+});
+
+// 12. 重置为空简历，刷新后仍是空白
 await page.locator('.tb-btn', { hasText: '重置' }).click();
 await page.waitForFunction(
   () => document.querySelector('.preview .rs-name')?.textContent === '高望舒',
@@ -173,7 +195,7 @@ await page.reload({ waitUntil: 'load' });
 await page.waitForSelector('.rs-name');
 results.reset = (await page.locator('.preview .rs-name').textContent()) === '高望舒';
 
-// 12. 控制台错误
+// 13. 控制台错误
 results.pageErrors = errors;
 await ctx.close();
 await browser.close();
@@ -194,6 +216,9 @@ if (!results.openEnded) fail.push('「留空即至今」逻辑异常');
 if (!results.dragReorder) fail.push('拖动排序无效');
 if (!results.fieldToggle) fail.push('基本信息字段显隐异常');
 if (!results.reset) fail.push('重置后刷新未保持空白');
+if (!results.boldWeight || Number(results.boldWeight) < 700) {
+  fail.push(`预览里的加粗字重不够（${results.boldWeight}）`);
+}
 if (errors.length) fail.push(`页面报错: ${errors.join(' | ')}`);
 if (fail.length) {
   console.error('FAIL:', fail.join('; '));

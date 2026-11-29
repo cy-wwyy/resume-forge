@@ -246,7 +246,9 @@
 
 .rs-desc strong,
 .rs-desc b {
-  font-weight: 600;
+  /* 700 而不是 600：中文字体大多没有 600 字重，600 会回落到常规体，
+     看起来跟没加粗一样；700 才会触发合成加粗 */
+  font-weight: 700;
   color: #111827;
 }
 
@@ -283,6 +285,11 @@
 
 .rs-skill-summary li {
   margin: 0.1em 0;
+}
+
+.rs-skill-summary b,
+.rs-skill-summary strong {
+  font-weight: 700;
 }
 
 .rs-skill-row {
