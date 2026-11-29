@@ -143,6 +143,8 @@ export interface Theme {
   titleStyle: 'bar' | 'pill' | 'underline';
   /** 条目的时间放左边还是最右边 */
   dateStyle: 'left' | 'right';
+  /** 求职意向的数值是否加粗 */
+  intentBold: boolean;
 }
 
 export interface ResumeMeta {
@@ -173,6 +175,7 @@ export const DEFAULT_THEME: Theme = {
   showPhoto: true,
   titleStyle: 'bar',
   dateStyle: 'right',
+  intentBold: true,
 };
 
 export const SECTION_LABEL: Record<SectionKind, string> = {

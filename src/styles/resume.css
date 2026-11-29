@@ -59,6 +59,12 @@
   color: #111827;
 }
 
+/* 主题里关掉加粗时，数值回落到常规字重 */
+.rs[data-intent='normal'] .rs-intent-item b {
+  font-weight: 400;
+  color: inherit;
+}
+
 .rs-meta {
   display: grid;
   grid-template-columns: 1fr 1fr;

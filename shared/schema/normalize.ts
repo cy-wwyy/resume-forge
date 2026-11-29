@@ -45,6 +45,7 @@ function normalizeTheme(raw: unknown, forceRightDefault = false): Theme {
     titleStyle:
       titleStyle === 'pill' || titleStyle === 'underline' ? titleStyle : 'bar',
     dateStyle: dateStyle === 'left' ? 'left' : 'right',
+    intentBold: t.intentBold !== false,
   };
 }
 

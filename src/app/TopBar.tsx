@@ -146,6 +146,23 @@ export function TopBar({ onPreview }: { onPreview: () => void }) {
                 最右侧
               </button>
             </div>
+            <div className="pop-title" style={{ marginTop: 12 }}>求职意向数值</div>
+            <div className="seg">
+              <button
+                type="button"
+                className={theme.intentBold ? 'on' : ''}
+                onClick={() => patchTheme({ intentBold: true })}
+              >
+                加粗
+              </button>
+              <button
+                type="button"
+                className={!theme.intentBold ? 'on' : ''}
+                onClick={() => patchTheme({ intentBold: false })}
+              >
+                常规
+              </button>
+            </div>
             <div style={{ fontSize: 11, color: '#9ca3af', lineHeight: 1.6, marginTop: 10 }}>
               更多模板在 M4 加入，切换后内容不变。
             </div>

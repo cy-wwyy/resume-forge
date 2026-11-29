@@ -322,6 +322,7 @@ export function ResumeDocument({ resume }: { resume: Resume }) {
       data-title={resume.theme.titleStyle}
       data-font={resume.theme.fontFamily}
       data-date={resume.theme.dateStyle}
+      data-intent={resume.theme.intentBold === false ? 'normal' : 'bold'}
     >
       <Header resume={resume} />
       {resume.sections

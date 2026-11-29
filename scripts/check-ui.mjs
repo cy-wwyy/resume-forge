@@ -183,7 +183,17 @@ results.boldWeight = await page.evaluate(() => {
   return bold ? getComputedStyle(bold).fontWeight : null;
 });
 
-// 12. 重置为空简历，刷新后仍是空白
+// 12. 求职意向加粗开关
+await page.getByRole('button', { name: /模板/ }).click();
+await page.locator('.pop-panel').getByRole('button', { name: '常规', exact: true }).click();
+await page.waitForTimeout(300);
+results.intentNormal = await page.evaluate(
+  () => getComputedStyle(document.querySelector('.preview .rs-intent b')).fontWeight,
+);
+await page.locator('.pop-panel').getByRole('button', { name: '加粗', exact: true }).click();
+await page.keyboard.press('Escape');
+
+// 13. 重置为空简历，刷新后仍是空白
 await page.locator('.tb-btn', { hasText: '重置' }).click();
 await page.waitForFunction(
   () => document.querySelector('.preview .rs-name')?.textContent === '高望舒',
@@ -195,7 +205,7 @@ await page.reload({ waitUntil: 'load' });
 await page.waitForSelector('.rs-name');
 results.reset = (await page.locator('.preview .rs-name').textContent()) === '高望舒';
 
-// 13. 控制台错误
+// 14. 控制台错误
 results.pageErrors = errors;
 await ctx.close();
 await browser.close();
@@ -216,6 +226,7 @@ if (!results.openEnded) fail.push('「留空即至今」逻辑异常');
 if (!results.dragReorder) fail.push('拖动排序无效');
 if (!results.fieldToggle) fail.push('基本信息字段显隐异常');
 if (!results.reset) fail.push('重置后刷新未保持空白');
+if (results.intentNormal !== '400') fail.push(`求职意向常规模式字重不对（${results.intentNormal}）`);
 if (!results.boldWeight || Number(results.boldWeight) < 700) {
   fail.push(`预览里的加粗字重不够（${results.boldWeight}）`);
 }
